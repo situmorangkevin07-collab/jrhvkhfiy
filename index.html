@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Chelsea</title>
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ffe0ec,#ffc3e6);
+    text-align:center;
+    color:#111;
+    overflow:hidden;
+}
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    transition:opacity 1s ease;
+}
+.hidden{opacity:0; pointer-events:none;}
+h1{max-width:700px;padding:20px;font-weight:500;}
+button{
+    padding:12px 28px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+button:hover{transform:scale(1.08);}
+.yes{background:#ff4f9a;color:white;}
+.no{background:#444;color:white;}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" autoplay loop>
+  <source src="oneonly.mp3" type="audio/mpeg">
+</audio>
+
+<div class="slide" id="slide1">
+    <h1>Chelsea...</h1>
+</div>
+
+<div class="slide hidden" id="slide2">
+    <h1>Aku belum benar-benar bisa melupakanmu.</h1>
+</div>
+
+<div class="slide hidden" id="slide3">
+    <h1>Aku tidak ingin kembali sebagai versi lama diriku.  
+    Aku ingin kembali sebagai versi yang lebih dewasa.</h1>
+</div>
+
+<div class="slide hidden" id="slide4">
+    <h1>Maukah kamu mencoba lagi denganku?</h1>
+    <button class="yes" onclick="accept()">Mau ❤️</button>
+    <button class="no" onclick="reject()">Tidak Mau 💔</button>
+    <h3 id="response"></h3>
+</div>
+
+<script>
+let current=1;
+setInterval(()=>{
+    if(current<4){
+        document.getElementById("slide"+current).classList.add("hidden");
+        current++;
+        document.getElementById("slide"+current).classList.remove("hidden");
+    }
+},4000);
+
+// FORCE PLAY (anti blokir)
+window.addEventListener("load", () => {
+    const music = document.getElementById("bgMusic");
+    music.volume = 0;
+    const playPromise = music.play();
+
+    if (playPromise !== undefined) {
+        playPromise.then(() => {
+            let fade = setInterval(()=>{
+                if(music.volume < 0.6){
+                    music.volume += 0.05;
+                } else {
+                    clearInterval(fade);
+                }
+            },200);
+        }).catch(()=>{
+            // fallback auto trigger kecil
+            document.body.addEventListener("mousemove", ()=>{
+                music.play();
+            }, {once:true});
+        });
+    }
+});
+
+function accept(){
+    window.location.href="https://wa.me/62822167238816?text=Aku%20mau%20balikan%20❤️";
+}
+
+function reject(){
+    document.getElementById("response").innerText="Aku akan tetap menghargai keputusanmu. Tapi perasaanku tidak berubah.";
+}
+</script>
+
+</body>
+</html>
